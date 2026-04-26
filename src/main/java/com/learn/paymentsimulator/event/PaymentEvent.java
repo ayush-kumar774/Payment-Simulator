@@ -8,7 +8,8 @@ import lombok.Data;
 public class PaymentEvent {
   private String transactionId;
   private String userId;
+  private String message;
+  private String channel;
   private String type; // PAYMENT / REFUND
   private String status; // SUCCESS / FAILED
-  private String message;
 }

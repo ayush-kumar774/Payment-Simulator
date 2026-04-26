@@ -120,6 +120,7 @@ public class RefundServiceImpl implements RefundService {
               .type("REFUND")
               .status("SUCCESS")
               .message("Refund successful")
+              .channel("EMAIL")
               .build());
 
       return refund;
@@ -141,6 +142,7 @@ public class RefundServiceImpl implements RefundService {
               .type("REFUND")
               .status("FAILED")
               .message("Refund failed")
+              .channel("EMAIL")
               .build());
 
       throw e;

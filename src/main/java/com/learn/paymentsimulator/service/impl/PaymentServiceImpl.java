@@ -103,6 +103,7 @@ public class PaymentServiceImpl implements PaymentService {
               .type("PAYMENT")
               .status("SUCCESS")
               .message("Payment successful")
+              .channel("EMAIL")
               .build());
       return payment;
 
@@ -125,6 +126,7 @@ public class PaymentServiceImpl implements PaymentService {
               .type("PAYMENT")
               .status("FAILED")
               .message("Payment failed")
+              .channel("EMAIL")
               .build());
 
       throw e;
