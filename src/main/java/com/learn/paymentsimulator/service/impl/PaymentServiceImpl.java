@@ -96,7 +96,7 @@ public class PaymentServiceImpl implements PaymentService {
       log.info(
           "EVENT=PAYMENT_SUCCESS txnId={} userId={} amount={}", idempotencyKey, userId, amount);
 
-      eventProducer.publish(
+      PaymentEvent event =
           PaymentEvent.builder()
               .transactionId(idempotencyKey)
               .userId(userId)
@@ -104,7 +104,10 @@ public class PaymentServiceImpl implements PaymentService {
               .status("SUCCESS")
               .message("Payment successful")
               .channel("EMAIL")
-              .build());
+              .build();
+
+      log.info("Publishing payment success event {} for userId {} ", event, userId);
+      eventProducer.publish(event);
       return payment;
 
     } catch (Exception e) {
@@ -119,7 +122,7 @@ public class PaymentServiceImpl implements PaymentService {
       log.error(
           "EVENT=PAYMENT_FAILED txnId={} userId={} amount={}", idempotencyKey, userId, amount);
 
-      eventProducer.publish(
+      PaymentEvent event =
           PaymentEvent.builder()
               .transactionId(idempotencyKey)
               .userId(userId)
@@ -127,8 +130,10 @@ public class PaymentServiceImpl implements PaymentService {
               .status("FAILED")
               .message("Payment failed")
               .channel("EMAIL")
-              .build());
+              .build();
+      eventProducer.publish(event);
 
+      log.info("Publishing payment failed event {} for userId {} ", event, userId);
       throw e;
     }
   }

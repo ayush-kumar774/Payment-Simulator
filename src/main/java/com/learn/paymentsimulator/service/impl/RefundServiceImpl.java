@@ -113,15 +113,18 @@ public class RefundServiceImpl implements RefundService {
 
       log.info("EVENT=REFUND_SUCCESS txnId={} userId={} amount={}", idempotencyKey, userId, amount);
 
-      eventProducer.publish(
-          PaymentEvent.builder()
+      PaymentEvent event = PaymentEvent.builder()
               .transactionId(idempotencyKey)
               .userId(userId)
               .type("REFUND")
               .status("SUCCESS")
               .message("Refund successful")
               .channel("EMAIL")
-              .build());
+              .build();
+
+      eventProducer.publish(event);
+
+      log.info("Publishing refund success event {} for userId {} ", event, userId);
 
       return refund;
 
@@ -135,15 +138,17 @@ public class RefundServiceImpl implements RefundService {
 
       log.info("EVENT=REFUND_FAILED txnId={} userId={} amount={}", idempotencyKey, userId, amount);
 
-      eventProducer.publish(
-          PaymentEvent.builder()
+      PaymentEvent event = PaymentEvent.builder()
               .transactionId(idempotencyKey)
               .userId(userId)
               .type("REFUND")
               .status("FAILED")
               .message("Refund failed")
               .channel("EMAIL")
-              .build());
+              .build();
+
+      eventProducer.publish(event);
+      log.error("Publishing refund failed event {} for userId {} ", event, userId);
 
       throw e;
     }
